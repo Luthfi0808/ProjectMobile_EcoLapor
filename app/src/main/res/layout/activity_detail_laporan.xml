@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/eco_background">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.EcoLapor.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        app:title="@string/report_detail"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/back" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp">
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="match_parent"
+                android:layout_height="230dp"
+                android:layout_marginTop="12dp"
+                android:src="@drawable/ecolapor_environment"
+                android:scaleType="centerCrop"
+                android:contentDescription="@string/report_photo"
+                app:shapeAppearanceOverlay="@style/EcoPhoto" />
+            <TextView
+                android:id="@+id/tvKategori"
+                style="@style/EcoEyebrow"
+                android:layout_marginTop="20dp" />
+            <TextView
+                android:id="@+id/tvJudul"
+                style="@style/EcoHeading"
+                android:layout_marginTop="8dp" />
+            <TextView
+                android:id="@+id/tvStatus"
+                style="@style/EcoSection"
+                android:background="@drawable/bg_eco_chip"
+                android:padding="12dp"
+                android:layout_marginTop="16dp" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_location"
+                android:layout_marginTop="22dp" />
+            <TextView
+                android:id="@+id/tvLokasi"
+                style="@style/EcoBody"
+                android:layout_marginTop="8dp" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_date"
+                android:layout_marginTop="22dp" />
+            <TextView
+                android:id="@+id/tvTanggal"
+                style="@style/EcoBody"
+                android:layout_marginTop="8dp" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_description"
+                android:layout_marginTop="22dp" />
+            <TextView
+                android:id="@+id/tvDeskripsi"
+                style="@style/EcoBody"
+                android:layout_marginTop="8dp"
+                android:textIsSelectable="true" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_progress"
+                android:layout_marginTop="22dp" />
+            <TextView
+                android:id="@+id/tvTimeline"
+                style="@style/EcoBody"
+                android:layout_marginTop="12dp"
+                android:padding="18dp"
+                android:background="@drawable/bg_eco_chip" />
+            <TextView
+                style="@style/EcoBody"
+                android:text="@string/local_notice"
+                android:layout_marginTop="14dp"
+                android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKembali"
+                style="@style/EcoButton"
+                android:text="@string/back"
+                android:layout_marginTop="14dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

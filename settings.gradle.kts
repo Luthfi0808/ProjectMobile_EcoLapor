@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TugasPemrogramanMobile_Luthfi3TIC"
+rootProject.name = "EcoLapor"
 include(":app")
  

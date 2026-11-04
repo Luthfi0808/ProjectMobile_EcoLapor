@@ -1,14 +1,16 @@
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="eco_primary">#173F35</color>
-    <color name="eco_on_primary">#FFFFFF</color>
-    <color name="eco_background">#F7F5EF</color>
+    <color name="black">#000000</color><color name="white">#FFFFFF</color>
+    <color name="eco_primary">#163A32</color>
+    <color name="eco_green">#3E7C62</color>
+    <color name="eco_sage">#8FAF9A</color>
+    <color name="eco_secondary">#DDEBE2</color>
+    <color name="eco_background">#F6F4EE</color>
     <color name="eco_surface">#FFFFFF</color>
-    <color name="eco_text">#173C35</color>
-    <color name="eco_secondary">#E4EDE5</color>
-    <color name="eco_muted">#64776F</color>
-    <color name="eco_line">#D7DED6</color>
-    <color name="eco_accent">#CB765C</color>
+    <color name="eco_on_primary">#FFFFFF</color>
+    <color name="eco_accent">#C8755A</color>
+    <color name="eco_text">#202824</color>
+    <color name="eco_muted">#6E7772</color>
+    <color name="eco_line">#DDEBE2</color>
     <color name="eco_logout_surface">#F5EAE4</color>
+    <color name="eco_terracotta_text">#934B34</color>
 </resources>

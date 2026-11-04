@@ -9,9 +9,9 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.TugasPemrogramanMobile_Luthfi3TIC">
+        android:theme="@style/Theme.EcoLapor">
         <activity
-            android:name=".SplashActivity"
+            android:name=".pembuka.PembukaEcoLaporActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -19,12 +19,14 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LoginActivity"
+            android:name=".akun.MasukWargaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".DetailActivity" android:exported="false" />
+        <activity android:name=".laporan.BuatLaporanActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".laporan.DetailLaporanActivity" android:exported="false" />
+        <activity android:name=".tentang.TentangEcoLaporActivity" android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".utama.EcoLaporActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -9,13 +9,13 @@ android {
     testOptions {
         animationsDisabled = true
     }
-    namespace = "com.example.tugaspemrogramanmobile_luthfi3tic"
+    namespace = "com.ecolapor.app"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.tugaspemrogramanmobile_luthfi3tic"
+        applicationId = "com.ecolapor.app"
         minSdk = 29
         targetSdk = 37
         versionCode = 1

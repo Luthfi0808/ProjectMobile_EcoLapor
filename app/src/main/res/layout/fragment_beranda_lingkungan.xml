@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/eco_background">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.EcoLapor.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        app:title="@string/home_title" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp">
+            <TextView
+                android:id="@+id/tvWelcome"
+                style="@style/EcoBody"
+                android:text="@string/home_hello" />
+            <TextView
+                style="@style/EcoHeading"
+                android:text="@string/home_headline"
+                android:layout_marginTop="8dp" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
+                app:cardBackgroundColor="@color/eco_secondary">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+                    <TextView
+                        style="@style/EcoSection"
+                        android:text="@string/my_summary" />
+                    <TextView
+                        android:id="@+id/tvJumlah"
+                        style="@style/EcoHeading"
+                        android:layout_marginTop="12dp"
+                        android:textSize="24sp" />
+                    <TextView
+                        android:id="@+id/tvSelesai"
+                        style="@style/EcoBody"
+                        android:layout_marginTop="6dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBuatLaporan"
+                style="@style/EcoButton"
+                android:text="@string/create_report"
+                android:layout_marginTop="14dp" />
+            <TextView
+                style="@style/EcoBody"
+                android:text="@string/local_notice"
+                android:layout_marginTop="10dp"
+                android:textSize="12sp" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/latest_reports"
+                android:layout_marginTop="22dp" />
+            <TextView
+                android:id="@+id/tvKosong"
+                style="@style/EcoBody"
+                android:text="@string/home_empty"
+                android:layout_marginTop="12dp" />
+            <LinearLayout
+                android:id="@+id/laporanTerbaru"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLihatSemua"
+                style="@style/EcoButton"
+                android:text="@string/see_all"
+                android:layout_marginTop="14dp"
+                app:backgroundTint="@color/eco_secondary"
+                android:textColor="@color/eco_primary"
+                app:iconTint="@color/eco_primary" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/category_guide"
+                android:layout_marginTop="22dp" />
+            <TextView
+                style="@style/EcoBody"
+                android:text="@string/category_guide_intro"
+                android:layout_marginTop="8dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKategori"
+                style="@style/EcoButton"
+                android:text="@string/category_guide_action"
+                android:layout_marginTop="14dp"
+                app:backgroundTint="@color/eco_secondary"
+                android:textColor="@color/eco_primary"
+                app:iconTint="@color/eco_primary" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDetail"
+                style="@style/EcoButton"
+                android:text="@string/about_ecolapor"
+                android:layout_marginTop="14dp"
+                app:backgroundTint="@color/eco_secondary"
+                android:textColor="@color/eco_primary"
+                app:iconTint="@color/eco_primary" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogout"
+                style="@style/EcoButton"
+                android:text="@string/logout"
+                android:layout_marginTop="14dp"
+                app:backgroundTint="@color/eco_logout_surface"
+                android:textColor="@color/eco_terracotta_text"
+                app:iconTint="@color/eco_terracotta_text" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

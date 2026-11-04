@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/eco_background">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.EcoLapor.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        app:title="@string/create_report"
+        app:navigationIcon="@drawable/ic_back"
+        app:navigationContentDescription="@string/back" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp">
+            <TextView
+                style="@style/EcoBody"
+                android:text="@string/form_intro" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_title"
+                android:layout_marginTop="22dp"
+                android:labelFor="@id/inputJudul" />
+            <EditText
+                android:id="@+id/inputJudul"
+                style="@style/EcoField"
+                android:hint="@string/report_title_hint"
+                android:layout_marginTop="8dp"
+                android:maxLength="100"
+                android:inputType="textCapSentences"
+                android:importantForAutofill="no" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_category"
+                android:layout_marginTop="22dp"
+                android:labelFor="@id/spKategori" />
+            <Spinner
+                android:id="@+id/spKategori"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_eco_field"
+                android:paddingHorizontal="12dp"
+                android:layout_marginTop="8dp" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_photo"
+                android:layout_marginTop="22dp" />
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginTop="12dp"
+                android:src="@drawable/ecolapor_environment"
+                android:scaleType="centerCrop"
+                android:contentDescription="@string/report_photo"
+                app:shapeAppearanceOverlay="@style/EcoPhoto" />
+            <TextView
+                android:id="@+id/tvFotoInfo"
+                style="@style/EcoBody"
+                android:text="@string/photo_hint"
+                android:layout_marginTop="8dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPilihFoto"
+                style="@style/EcoButton"
+                android:text="@string/choose_photo"
+                android:layout_marginTop="14dp" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_location"
+                android:layout_marginTop="22dp"
+                android:labelFor="@id/inputLokasi" />
+            <EditText
+                android:id="@+id/inputLokasi"
+                style="@style/EcoField"
+                android:hint="@string/report_location_hint"
+                android:layout_marginTop="8dp"
+                android:maxLength="200"
+                android:inputType="textCapSentences"
+                android:importantForAutofill="no" />
+            <TextView
+                style="@style/EcoSection"
+                android:text="@string/report_description"
+                android:layout_marginTop="22dp"
+                android:labelFor="@id/inputDeskripsi" />
+            <EditText
+                android:id="@+id/inputDeskripsi"
+                style="@style/EcoField"
+                android:hint="@string/report_description_hint"
+                android:layout_marginTop="8dp"
+                android:maxLength="2000"
+                android:inputType="textCapSentences|textMultiLine"
+                android:importantForAutofill="no"
+                android:layout_height="140dp"
+                android:singleLine="false"
+                android:gravity="top|start"
+                android:paddingTop="14dp" />
+            <TextView
+                android:id="@+id/tvPesan"
+                style="@style/EcoBody"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginTop="14dp" />
+            <TextView
+                style="@style/EcoBody"
+                android:text="@string/local_notice"
+                android:layout_marginTop="12dp"
+                android:textSize="12sp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKirim"
+                style="@style/EcoButton"
+                android:text="@string/submit_report"
+                android:layout_marginTop="14dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

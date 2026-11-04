@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/eco_background">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.EcoLapor.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        app:title="@string/nav_jelajah" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="22dp"
+        android:paddingBottom="12dp"
+        android:orientation="vertical">
+        <TextView
+            style="@style/EcoBody"
+            android:text="@string/explore_intro" />
+        <EditText
+            android:id="@+id/inputCari"
+            style="@style/EcoField"
+            android:hint="@string/search_hint"
+            android:layout_marginTop="8dp"
+            android:maxLength="100"
+            android:inputType="textCapSentences"
+            android:importantForAutofill="no" />
+        <Spinner
+            android:id="@+id/spKategori"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_eco_field"
+            android:paddingHorizontal="12dp"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <ListView
+            android:id="@+id/listViewItems"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingHorizontal="16dp"
+            android:clipToPadding="false"
+            android:divider="@color/eco_line"
+            android:dividerHeight="1dp" />
+        <TextView
+            android:id="@+id/tvKosong"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="28dp"
+            android:text="@string/no_reports"
+            android:textColor="@color/eco_muted"
+            android:textSize="15sp" />
+    </FrameLayout>
+</LinearLayout>

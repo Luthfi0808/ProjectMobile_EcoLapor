@@ -1,0 +1,77 @@
+<resources>
+    <string name="nav_profil">Profil</string>
+    <string name="create_report">Buat Laporan</string>
+    <string name="report_detail">Detail Laporan</string>
+    <string name="form_intro">Ceritakan kondisi yang Anda temukan. Semua kolom dan foto wajib diisi.</string>
+    <string name="report_title">Judul laporan</string>
+    <string name="report_title_hint">Contoh: Sampah menumpuk di Jalan Melati</string>
+    <string name="report_category">Kategori</string>
+    <string name="report_photo">Foto kejadian</string>
+    <string name="choose_photo">Pilih foto dari galeri</string>
+    <string name="photo_hint">Gunakan foto yang jelas, maksimal 20 MB.</string>
+    <string name="photo_selected">Foto dipilih. Anda dapat menggantinya sebelum mengirim.</string>
+    <string name="photo_access_error">Foto belum dapat diakses. Silakan pilih kembali.</string>
+    <string name="report_location">Lokasi kejadian</string>
+    <string name="report_location_hint">Nama jalan, kelurahan, atau patokan lokasi</string>
+    <string name="report_description">Deskripsi permasalahan</string>
+    <string name="report_description_hint">Jelaskan kondisi, dampak, dan kapan masalah ditemukan.</string>
+    <string name="submit_report">Kirim Laporan</string>
+    <string name="required_field">Kolom ini wajib diisi</string>
+    <string name="category_required">Pilih kategori laporan terlebih dahulu.</string>
+    <string name="photo_required">Pilih foto kejadian terlebih dahulu.</string>
+    <string name="saving_report">Sedang menyimpan laporan…</string>
+    <string name="report_saved">Laporan berhasil disimpan di perangkat.</string>
+    <string name="report_save_error">Laporan belum tersimpan. Pastikan foto dapat dibaca, berupa gambar maksimal 20 MB, dan ruang penyimpanan tersedia. Silakan coba lagi.</string>
+    <string name="report_not_found">Laporan tidak ditemukan.</string>
+    <string name="discard_title">Tinggalkan laporan?</string>
+    <string name="discard_message">Isian yang belum dikirim tidak akan disimpan.</string>
+    <string name="discard_yes">Tinggalkan</string>
+    <string name="continue_editing">Lanjut mengisi</string>
+    <string name="local_notice">Laporan disimpan di perangkat ini. Belum terhubung ke petugas.</string>
+    <string name="report_date">Tanggal laporan</string>
+    <string name="report_status">Status laporan</string>
+    <string name="report_progress">Perkembangan laporan</string>
+    <string name="timeline_received">● Diterima · %1$s\nLaporan tersimpan di perangkat.\n\n○ Diproses\nMenunggu verifikasi petugas.\n\n○ Selesai\nBelum ada tindak lanjut.</string>
+    <string name="timeline_processing">● Diterima · %1$s\n\n● Diproses\nStatus saat ini.\n\n○ Selesai\nMenunggu penyelesaian.</string>
+    <string name="timeline_completed">● Diterima · %1$s\n\n● Diproses\n\n● Selesai\nLaporan telah selesai.</string>
+    <string name="back">Kembali</string>
+    <string name="report_row_info">%1$s · %2$s\n%3$s</string>
+    <string name="report_photo_description">Foto laporan %1$s</string>
+    <string name="my_summary">Kontribusi Anda</string>
+    <string name="count_reports">%1$d laporan dibuat</string>
+    <string name="count_completed">%1$d laporan selesai</string>
+    <string name="latest_reports">Laporan terbaru</string>
+    <string name="see_all">Lihat semua laporan</string>
+    <string name="home_empty">Belum ada laporan. Mulai dari masalah yang Anda temukan di sekitar.</string>
+    <string name="category_guide">Kenali kategori lingkungan</string>
+    <string name="category_guide_intro">Sampah, air, drainase, pohon, polusi, dan masalah lainnya.</string>
+    <string name="category_guide_action">Lihat panduan kategori</string>
+    <string name="search_hint">Cari judul, lokasi, atau deskripsi</string>
+    <string name="explore_intro">Jelajahi laporan yang tersimpan di perangkat ini.</string>
+    <string name="history_intro">Riwayat laporan yang Anda buat.</string>
+    <string name="no_search_results">Tidak ada laporan yang cocok. Coba kata kunci atau kategori lain.</string>
+    <string name="no_history_results">Belum ada laporan untuk filter ini.</string>
+    <string name="no_reports">Belum ada laporan tersimpan.</string>
+    <string name="all_categories">Semua kategori</string>
+    <string name="filter_status">Filter status</string>
+    <string name="profile_role">Warga peduli lingkungan</string>
+    <string name="profile_username">Username: %1$s</string>
+    <string name="profile_settings">Pengaturan profil</string>
+    <string name="display_name">Nama tampilan</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="profile_saved">Nama tampilan berhasil disimpan.</string>
+    <string name="storage_info">Informasi penyimpanan</string>
+    <string name="storage_description">Data laporan dan salinan foto disimpan di perangkat ini. Keluar akun tidak menghapus laporan. Menghapus data aplikasi atau mencopot aplikasi akan menghapus penyimpanan lokal. Laporan belum dikirim ke server atau petugas.</string>
+    <string name="features_title">Fitur utama</string>
+    <string name="features_description">Buat laporan dengan foto dan lokasi, cari laporan menurut kategori, lihat riwayat, serta buka detail dan status laporan. Data tersimpan secara lokal di perangkat.</string>
+    <string name="background_title">Latar belakang</string>
+    <string name="background_description">Masalah lingkungan sering terlambat diketahui karena informasi tersebar. EcoLapor membantu warga mencatat kejadian secara terstruktur agar lebih mudah dipantau.</string>
+    <string-array name="report_categories_prompt">
+        <item>Pilih kategori</item><item>Sampah</item><item>Air</item><item>Drainase</item><item>Pohon</item><item>Polusi</item><item>Lainnya</item>
+    </string-array>
+    <string-array name="report_categories_filter">
+        <item>Semua kategori</item><item>Sampah</item><item>Air</item><item>Drainase</item><item>Pohon</item><item>Polusi</item><item>Lainnya</item>
+    </string-array>
+    <string-array name="report_status_filters"><item>Semua</item><item>Diproses</item><item>Selesai</item></string-array>
+</resources>

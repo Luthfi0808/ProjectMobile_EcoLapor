@@ -1,5 +1,5 @@
 <resources>
-    <style name="Base.Theme.TugasPemrogramanMobile_Luthfi3TIC" parent="Theme.Material3.Light.NoActionBar">
+    <style name="Base.Theme.EcoLapor" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/eco_primary</item>
         <item name="colorOnPrimary">@color/eco_on_primary</item>
         <item name="colorSecondary">@color/eco_primary</item>
@@ -7,12 +7,14 @@
         <item name="colorOnSurface">@color/eco_text</item>
         <item name="android:colorBackground">@color/eco_background</item>
         <item name="android:windowBackground">@color/eco_background</item>
+        <item name="android:textColorPrimary">@color/eco_text</item>
+        <item name="android:textColorSecondary">@color/eco_muted</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="fontFamily">sans-serif</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
-    <style name="Theme.TugasPemrogramanMobile_Luthfi3TIC" parent="Base.Theme.TugasPemrogramanMobile_Luthfi3TIC" />
+    <style name="Theme.EcoLapor" parent="Base.Theme.EcoLapor" />
     <style name="Widget.EcoLapor.Toolbar" parent="Widget.MaterialComponents.Toolbar">
         <item name="android:background">@color/eco_background</item>
         <item name="titleTextColor">@color/eco_text</item>
