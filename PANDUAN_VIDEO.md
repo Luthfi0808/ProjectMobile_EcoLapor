@@ -18,7 +18,9 @@ Gunakan urutan berikut untuk merekam versi terbaru.
 12. Tutup paksa aplikasi, buka kembali: langsung masuk karena isLogin true, laporan tetap tersimpan.
 13. Logout > Tidak, kemudian Logout > Ya. Tekan Back untuk menunjukkan halaman utama tidak terbuka.
 
-Jelaskan bahwa SQLite dan salinan foto menyimpan laporan di perangkat.
+Jelaskan bahwa Room mengelola database SQLite dan salinan foto menyimpan laporan di perangkat.
+Tunjukkan `LaporanLingkungan` sebagai Entity dengan 9 atribut, `LaporanDao`, dan
+`EcoLaporDatabase`, lalu demonstrasikan simpan laporan dan buka ulang dari Aktivitas.
 Versi ini belum terhubung ke petugas, sehingga laporan baru berstatus Diterima.
 Diproses/Selesai baru dapat berasal dari penanganan petugas pada pengembangan berikutnya.
 Rincian kode dan pengujian terdapat di PANDUAN_PENGEMBANGAN.md.

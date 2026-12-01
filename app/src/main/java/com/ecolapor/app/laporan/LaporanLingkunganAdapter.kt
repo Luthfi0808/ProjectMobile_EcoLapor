@@ -19,8 +19,9 @@ class LaporanLingkunganAdapter(context: Context, private val laporan: List<Lapor
         } else ItemLaporanLingkunganBinding.bind(convertView)
         val data = laporan[position]
         Glide.with(binding.imgLaporan)
-            .load(PenyimpananLaporan.foto(context, data.foto))
+            .load(PenyimpananLaporan.foto(context, data.foto).takeIf { it.isFile })
             .placeholder(R.drawable.ecolapor_environment)
+            .fallback(R.drawable.ecolapor_environment)
             .error(R.drawable.ecolapor_environment)
             .centerCrop().into(binding.imgLaporan)
         binding.textJudul.text = data.judul

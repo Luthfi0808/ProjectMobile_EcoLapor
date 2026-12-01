@@ -4,7 +4,12 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
@@ -18,6 +23,7 @@ import com.bumptech.glide.Glide
 import com.ecolapor.app.R
 import com.ecolapor.app.akun.MasukWargaActivity
 import com.ecolapor.app.databinding.ActivityBuatLaporanBinding
+import com.ecolapor.app.remote.EcoLaporRemoteRepository
 import java.io.IOException
 import java.util.UUID
 
@@ -69,10 +75,19 @@ class BuatLaporanActivity : AppCompatActivity() {
             if (awal > 0) binding.spKategori.setSelection(awal)
         }
         idLaporan = savedInstanceState?.getString("id_laporan") ?: idLaporan
-        if (PenyimpananLaporan(this).use { it.cari(idLaporan) } != null) {
-            startActivity(Intent(this, DetailLaporanActivity::class.java).putExtra("laporan_id", idLaporan))
-            finish()
-            return
+        // Cek laporan setelah pemulihan layar agar tidak terkirim dua kali.
+        binding.btnKirim.isEnabled = false
+        lifecycleScope.launch {
+            val sudahTersimpan = withContext(Dispatchers.IO) {
+                PenyimpananLaporan(applicationContext).use { it.cari(idLaporan) != null }
+            }
+            if (sudahTersimpan) {
+                startActivity(Intent(this@BuatLaporanActivity, DetailLaporanActivity::class.java)
+                    .putExtra("laporan_id", idLaporan))
+                finish()
+            } else {
+                binding.btnKirim.isEnabled = true
+            }
         }
         fotoUri = savedInstanceState?.getString("foto_uri")?.let { Uri.parse(it) }
         if (fotoUri != null) tampilkanFoto()
@@ -124,13 +139,16 @@ class BuatLaporanActivity : AppCompatActivity() {
             return
         }
         val username = getSharedPreferences("ecolapor_session", MODE_PRIVATE).getString("username", "ecolapor")!!
+        val namaTampilan = getSharedPreferences("ecolapor_profil", MODE_PRIVATE)
+            .getString("nama_tampilan", username) ?: username
         val laporan = LaporanLingkungan(idLaporan, username, judul, binding.spKategori.selectedItem.toString(),
             lokasi, deskripsi, "$idLaporan.img", System.currentTimeMillis())
         sedangMenyimpan = true
         binding.btnKirim.isEnabled = false
+        binding.btnKirim.setText(R.string.saving_report)
         binding.btnPilihFoto.isEnabled = false
         binding.tvPesan.setText(R.string.saving_report)
-        // Rotasi ditahan hanya selama penyalinan berkas dan penulisan database.
+        // Rotasi ditahan selama penyimpanan lokal dan pengiriman ke server.
         val orientasi = requestedOrientation
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED
         val appContext = applicationContext
@@ -162,17 +180,33 @@ class BuatLaporanActivity : AppCompatActivity() {
             }
             runOnUiThread {
                 if (!isDestroyed && !isFinishing) {
-                    sedangMenyimpan = false
-                    requestedOrientation = orientasi
-                    binding.btnKirim.isEnabled = true
-                    binding.btnPilihFoto.isEnabled = true
-                    if (sukses) {
-                        Toast.makeText(this, R.string.report_saved, Toast.LENGTH_LONG).show()
-                        startActivity(Intent(this, DetailLaporanActivity::class.java).putExtra("laporan_id", laporan.id))
-                        finish()
-                    } else {
-                        binding.tvPesan.setText(R.string.report_save_error)
-                        Toast.makeText(this, R.string.report_save_error, Toast.LENGTH_LONG).show()
+                    lifecycleScope.launch {
+                        try {
+                            if (sukses) {
+                                binding.btnKirim.setText(R.string.remote_sending)
+                                binding.tvPesan.setText(R.string.remote_sending)
+                                // Kegagalan API tidak membatalkan laporan/foto yang sudah tersimpan.
+                                val hasil = EcoLaporRemoteRepository().kirimLaporan(laporan, namaTampilan)
+                                hasil.onFailure { Log.w("EcoLaporAPI", "Laporan menunggu sinkronisasi", it) }
+                                Toast.makeText(this@BuatLaporanActivity,
+                                    if (hasil.isSuccess) R.string.remote_report_sent else R.string.remote_report_pending,
+                                    Toast.LENGTH_LONG).show()
+                                startActivity(Intent(this@BuatLaporanActivity, DetailLaporanActivity::class.java)
+                                    .putExtra("laporan_id", laporan.id))
+                                finish()
+                            } else {
+                                binding.tvPesan.setText(R.string.report_save_error)
+                                Toast.makeText(this@BuatLaporanActivity, R.string.report_save_error, Toast.LENGTH_LONG).show()
+                            }
+                        } finally {
+                            sedangMenyimpan = false
+                            if (!isDestroyed) {
+                                requestedOrientation = orientasi
+                                binding.btnKirim.isEnabled = true
+                                binding.btnKirim.setText(R.string.submit_report)
+                                binding.btnPilihFoto.isEnabled = true
+                            }
+                        }
                     }
                 }
             }

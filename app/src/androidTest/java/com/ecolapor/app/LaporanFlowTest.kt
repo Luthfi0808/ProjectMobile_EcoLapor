@@ -41,7 +41,7 @@ class LaporanFlowTest {
         savedId?.let { id ->
             PenyimpananLaporan(context).use { db ->
                 db.cari(id)?.let { PenyimpananLaporan.foto(context, it.foto).delete() }
-                db.writableDatabase.delete("laporan", "id = ?", arrayOf(id))
+                db.hapus(id)
             }
         }
     }
@@ -62,22 +62,22 @@ class LaporanFlowTest {
 
         ActivityScenario.launch<BuatLaporanActivity>(BuatLaporanActivity::class.java).use { form ->
             onView(withId(R.id.btnKirim)).perform(scrollTo(), click())
-            onView(withId(R.id.inputJudul)).check(matches(hasErrorText(context.getString(R.string.required_field))))
+            onView(withId(R.id.inputJudul)).checkSaatSiap(matches(hasErrorText(context.getString(R.string.required_field))))
             onView(withId(R.id.inputJudul)).perform(scrollTo(), replaceText(title), closeSoftKeyboard())
             onView(withId(R.id.inputLokasi)).perform(scrollTo(), replaceText("Jalan Pengujian"), closeSoftKeyboard())
             onView(withId(R.id.inputDeskripsi)).perform(scrollTo(), replaceText("Sampah menghalangi aliran air."), closeSoftKeyboard())
             onView(withId(R.id.btnKirim)).perform(scrollTo(), click())
-            onView(withId(R.id.tvPesan)).check(matches(withText(R.string.category_required)))
+            onView(withId(R.id.tvPesan)).checkSaatSiap(matches(withText(R.string.category_required)))
             onView(withId(R.id.spKategori)).perform(scrollTo(), click())
             onData(allOf(instanceOf(String::class.java), equalTo("Sampah"))).perform(click())
             onView(withId(R.id.btnKirim)).perform(scrollTo(), click())
-            onView(withId(R.id.tvPesan)).check(matches(withText(R.string.photo_required)))
+            onView(withId(R.id.tvPesan)).checkSaatSiap(matches(withText(R.string.photo_required)))
             onView(withId(R.id.btnPilihFoto)).perform(scrollTo(), click())
             chooseDocument(display)
-            onView(withId(R.id.tvFotoInfo)).check(matches(withText(R.string.photo_selected)))
+            onView(withId(R.id.tvFotoInfo)).checkSaatSiap(matches(withText(R.string.photo_selected)))
             form.recreate()
-            onView(withId(R.id.inputJudul)).check(matches(withText(title)))
-            onView(withId(R.id.tvFotoInfo)).check(matches(withText(R.string.photo_selected)))
+            onView(withId(R.id.inputJudul)).checkSaatSiap(matches(withText(title)))
+            onView(withId(R.id.tvFotoInfo)).checkSaatSiap(matches(withText(R.string.photo_selected)))
             onView(withId(R.id.btnKirim)).perform(scrollTo(), click())
             val deadline = SystemClock.uptimeMillis() + 10000
             while (SystemClock.uptimeMillis() < deadline) {
@@ -88,8 +88,8 @@ class LaporanFlowTest {
             Assert.assertNotNull("Laporan harus tersimpan", savedId)
             instrumentation.waitForIdleSync()
             SystemClock.sleep(500)
-            onView(withId(R.id.tvJudul)).check(matches(withText(title)))
-            onView(withId(R.id.tvStatus)).check(matches(withText("Diterima")))
+            onView(withId(R.id.tvJudul)).checkSaatSiap(matches(withText(title)))
+            onView(withId(R.id.tvStatus)).checkSaatSiap(matches(withText("Diterima")))
         }
         // Hapus foto asal: detail harus tetap memakai salinan privat aplikasi.
         context.contentResolver.delete(photo!!, null, null)
@@ -103,8 +103,8 @@ class LaporanFlowTest {
         ActivityScenario.launch<EcoLaporActivity>(EcoLaporActivity::class.java).use {
             onView(withId(R.id.nav_aktivitas)).perform(click())
             onData(anything()).inAdapterView(withId(R.id.listLaporanItems)).atPosition(0).perform(click())
-            onView(withId(R.id.tvJudul)).check(matches(withText(title)))
-            onView(withId(R.id.tvDeskripsi)).check(matches(withText("Sampah menghalangi aliran air.")))
+            onView(withId(R.id.tvJudul)).checkSaatSiap(matches(withText(title)))
+            onView(withId(R.id.tvDeskripsi)).checkSaatSiap(matches(withText("Sampah menghalangi aliran air.")))
             pressBack()
         }
     }

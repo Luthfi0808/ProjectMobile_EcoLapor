@@ -2,6 +2,11 @@ package com.ecolapor.app.laporan
 
 import android.content.Context
 import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +22,7 @@ import com.ecolapor.app.databinding.FragmentPantauLaporanBinding
 class PantauLaporanFragment : Fragment() {
     private var _binding: FragmentPantauLaporanBinding? = null
     private val binding get() = _binding!!
+    private var muatData: Job? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentPantauLaporanBinding.inflate(inflater, container, false)
@@ -46,10 +52,16 @@ class PantauLaporanFragment : Fragment() {
         if (_binding == null) return
         val username = requireContext().getSharedPreferences("ecolapor_session", Context.MODE_PRIVATE)
             .getString("username", "ecolapor")!!
-        val data = PenyimpananLaporan(requireContext()).use { it.milik(username) }
-        val hasil = data.filter { binding.spStatus.selectedItemPosition <= 0 || it.status == binding.spStatus.selectedItem }
-        binding.tvKosong.setText(if (data.isEmpty()) R.string.home_empty else R.string.no_history_results)
-        binding.listLaporanItems.adapter = LaporanLingkunganAdapter(requireContext(), hasil)
+        val appContext = requireContext().applicationContext
+        muatData?.cancel()
+        muatData = viewLifecycleOwner.lifecycleScope.launch {
+            val data = withContext(Dispatchers.IO) {
+                PenyimpananLaporan(appContext).use { it.milik(username) }
+            }
+            val hasil = data.filter { binding.spStatus.selectedItemPosition <= 0 || it.status == binding.spStatus.selectedItem }
+            binding.tvKosong.setText(if (data.isEmpty()) R.string.home_empty else R.string.no_history_results)
+            binding.listLaporanItems.adapter = LaporanLingkunganAdapter(requireContext(), hasil)
+        }
     }
 
     override fun onDestroyView() {

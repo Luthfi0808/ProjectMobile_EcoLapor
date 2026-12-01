@@ -7,27 +7,32 @@ import androidx.appcompat.app.AlertDialog
 import com.ecolapor.app.R
 import com.ecolapor.app.laporan.BuatLaporanActivity
 
-// ListView bawaan dialog mempertahankan latihan SimpleAdapter dan simple_list_item_2.
+data class PanduanLingkungan(val judul: String, val deskripsi: String, val kategori: String)
+
+// Data yang sama dipakai oleh dialog Beranda dan RecyclerView pada halaman Tentang.
 object PanduanKategori {
+    val daftar = listOf(
+        PanduanLingkungan("Sampah menumpuk", "Tumpukan sampah di jalan atau fasilitas umum.", "Sampah"),
+        PanduanLingkungan("Drainase tersumbat", "Saluran air tersumbat sampah atau endapan.", "Drainase"),
+        PanduanLingkungan("Pencemaran air", "Air sungai atau selokan tercemar limbah.", "Air"),
+        PanduanLingkungan("Pohon tumbang", "Pohon roboh yang menghalangi jalan warga.", "Pohon"),
+        PanduanLingkungan("Polusi udara", "Asap dan debu yang mengganggu lingkungan.", "Polusi"),
+        PanduanLingkungan("Pembakaran sampah", "Pembakaran terbuka yang menimbulkan asap.", "Polusi"),
+        PanduanLingkungan("Limbah sembarangan", "Pembuangan sisa usaha ke tanah atau sungai.", "Lainnya"),
+        PanduanLingkungan("Genangan air", "Air menggenang di jalan dan sekitar rumah.", "Drainase"),
+        PanduanLingkungan("Ruang hijau rusak", "Tanaman dan taman umum yang rusak.", "Pohon"),
+        PanduanLingkungan("Sampah di sungai", "Sampah hanyut yang menghambat aliran sungai.", "Sampah")
+    )
+
+    // ListView bawaan dialog mempertahankan latihan SimpleAdapter dan simple_list_item_2.
     fun tampilkan(context: Context) {
-        val data = listOf(
-            mapOf("title" to "Sampah menumpuk", "desc" to "Tumpukan sampah di jalan atau fasilitas umum.", "kategori" to "Sampah"),
-            mapOf("title" to "Drainase tersumbat", "desc" to "Saluran air tersumbat sampah atau endapan.", "kategori" to "Drainase"),
-            mapOf("title" to "Pencemaran air", "desc" to "Air sungai atau selokan tercemar limbah.", "kategori" to "Air"),
-            mapOf("title" to "Pohon tumbang", "desc" to "Pohon roboh yang menghalangi jalan warga.", "kategori" to "Pohon"),
-            mapOf("title" to "Polusi udara", "desc" to "Asap dan debu yang mengganggu lingkungan.", "kategori" to "Polusi"),
-            mapOf("title" to "Pembakaran sampah", "desc" to "Pembakaran terbuka yang menimbulkan asap.", "kategori" to "Polusi"),
-            mapOf("title" to "Limbah sembarangan", "desc" to "Pembuangan sisa usaha ke tanah atau sungai.", "kategori" to "Lainnya"),
-            mapOf("title" to "Genangan air", "desc" to "Air menggenang di jalan dan sekitar rumah.", "kategori" to "Drainase"),
-            mapOf("title" to "Ruang hijau rusak", "desc" to "Tanaman dan taman umum yang rusak.", "kategori" to "Pohon"),
-            mapOf("title" to "Sampah di sungai", "desc" to "Sampah hanyut yang menghambat aliran sungai.", "kategori" to "Sampah")
-        )
+        val data = daftar.map { mapOf("title" to it.judul, "desc" to it.deskripsi) }
         val adapter = SimpleAdapter(context, data, android.R.layout.simple_list_item_2,
             arrayOf("title", "desc"), intArrayOf(android.R.id.text1, android.R.id.text2))
         AlertDialog.Builder(context).setTitle(R.string.category_guide)
             .setAdapter(adapter) { _, position ->
                 context.startActivity(Intent(context, BuatLaporanActivity::class.java)
-                    .putExtra("kategori", data[position]["kategori"]))
+                    .putExtra("kategori", daftar[position].kategori))
             }.setNegativeButton(R.string.back, null).show()
     }
 }

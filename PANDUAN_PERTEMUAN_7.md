@@ -13,7 +13,7 @@
 | Custom ArrayAdapter | LaporanLingkunganAdapter: foto, judul, lokasi, tanggal, status |
 | Model | LaporanLingkungan |
 | Glide | Memuat salinan foto lokal pada baris dan detail |
-| Penyimpanan lokal tambahan | PenyimpananLaporan memakai SQLiteOpenHelper bawaan Android |
+| Penyimpanan lokal tambahan | PenyimpananLaporan memakai DAO Room; Entity LaporanLingkungan memiliki 9 atribut |
 
 Panduan kategori dibuka dari Beranda. Sepuluh contoh kategori lama tetap dapat dilihat.
 Ketukan kategori membuka form dengan kategori terpilih.

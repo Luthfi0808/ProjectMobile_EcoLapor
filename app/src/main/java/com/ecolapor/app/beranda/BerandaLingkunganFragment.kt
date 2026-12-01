@@ -2,6 +2,10 @@ package com.ecolapor.app.beranda
 
 import android.content.Context
 import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -58,11 +62,13 @@ class BerandaLingkunganFragment : Fragment() {
         val nama = requireContext().getSharedPreferences("ecolapor_profil", Context.MODE_PRIVATE)
             .getString("nama_tampilan", username)
         binding.tvWelcome.text = getString(R.string.home_username, nama)
-        PenyimpananLaporan(requireContext()).use { db ->
-            val milik = db.milik(username)
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val (milik, terbaru) = withContext(Dispatchers.IO) {
+                PenyimpananLaporan(appContext).use { db -> db.milik(username) to db.semua().take(3) }
+            }
             binding.tvJumlah.text = getString(R.string.count_reports, milik.size)
             binding.tvSelesai.text = getString(R.string.count_completed, milik.count { it.status == "Selesai" })
-            val terbaru = db.semua().take(3)
             binding.tvKosong.visibility = if (terbaru.isEmpty()) View.VISIBLE else View.GONE
             binding.laporanTerbaru.removeAllViews()
             val adapter = LaporanLingkunganAdapter(requireContext(), terbaru)

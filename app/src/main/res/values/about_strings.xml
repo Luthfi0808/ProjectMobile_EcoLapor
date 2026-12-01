@@ -1,0 +1,6 @@
+<resources>
+    <string name="about_tab_info">Informasi</string>
+    <string name="about_tab_guide">Panduan Laporan</string>
+    <string name="about_guide_intro">Kenali masalah lingkungan di sekitarmu. Pilih salah satu panduan untuk membuat laporan dengan kategori yang sesuai.</string>
+    <string name="guide_report_action">Laporkan masalah ini</string>
+</resources>

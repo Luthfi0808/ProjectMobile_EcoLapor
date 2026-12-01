@@ -27,11 +27,11 @@
     <string name="discard_message">Isian yang belum dikirim tidak akan disimpan.</string>
     <string name="discard_yes">Tinggalkan</string>
     <string name="continue_editing">Lanjut mengisi</string>
-    <string name="local_notice">Laporan disimpan di perangkat ini. Belum terhubung ke petugas.</string>
+    <string name="local_notice">Laporan disimpan di perangkat, lalu dikirim ke server. Jika gagal, buka Jelajah saat online untuk mencoba lagi. Foto tetap tersimpan di perangkat.</string>
     <string name="report_date">Tanggal laporan</string>
     <string name="report_status">Status laporan</string>
     <string name="report_progress">Perkembangan laporan</string>
-    <string name="timeline_received">● Diterima · %1$s\nLaporan tersimpan di perangkat.\n\n○ Diproses\nMenunggu verifikasi petugas.\n\n○ Selesai\nBelum ada tindak lanjut.</string>
+    <string name="timeline_received">● Diterima · %1$s\nLaporan telah dicatat.\n\n○ Diproses\nMenunggu verifikasi petugas.\n\n○ Selesai\nBelum ada tindak lanjut.</string>
     <string name="timeline_processing">● Diterima · %1$s\n\n● Diproses\nStatus saat ini.\n\n○ Selesai\nMenunggu penyelesaian.</string>
     <string name="timeline_completed">● Diterima · %1$s\n\n● Diproses\n\n● Selesai\nLaporan telah selesai.</string>
     <string name="back">Kembali</string>
@@ -47,7 +47,7 @@
     <string name="category_guide_intro">Sampah, air, drainase, pohon, polusi, dan masalah lainnya.</string>
     <string name="category_guide_action">Lihat panduan kategori</string>
     <string name="search_hint">Cari judul, lokasi, atau deskripsi</string>
-    <string name="explore_intro">Jelajahi laporan yang tersimpan di perangkat ini.</string>
+    <string name="explore_intro">Jelajahi laporan warga. Saat offline, laporan di perangkat tetap dapat dibaca.</string>
     <string name="history_intro">Riwayat laporan yang Anda buat.</string>
     <string name="no_search_results">Tidak ada laporan yang cocok. Coba kata kunci atau kategori lain.</string>
     <string name="no_history_results">Belum ada laporan untuk filter ini.</string>
@@ -62,7 +62,7 @@
     <string name="cancel">Batal</string>
     <string name="profile_saved">Nama tampilan berhasil disimpan.</string>
     <string name="storage_info">Informasi penyimpanan</string>
-    <string name="storage_description">Data laporan dan salinan foto disimpan di perangkat ini. Keluar akun tidak menghapus laporan. Menghapus data aplikasi atau mencopot aplikasi akan menghapus penyimpanan lokal. Laporan belum dikirim ke server atau petugas.</string>
+    <string name="storage_description">Laporan dan salinan foto disimpan di perangkat. Data laporan juga dikirim ke server saat terhubung; foto tetap lokal. Buka Jelajah untuk mencoba mengirim ulang laporan yang tertunda. Keluar akun tidak menghapus laporan. Menghapus data aplikasi atau mencopot aplikasi menghapus penyimpanan lokal, tetapi tidak menghapus laporan yang sudah terkirim ke server.</string>
     <string name="features_title">Fitur utama</string>
     <string name="features_description">Buat laporan dengan foto dan lokasi, cari laporan menurut kategori, lihat riwayat, serta buka detail dan status laporan. Data tersimpan secara lokal di perangkat.</string>
     <string name="background_title">Latar belakang</string>

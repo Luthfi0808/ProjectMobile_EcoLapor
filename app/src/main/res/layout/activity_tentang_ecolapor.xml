@@ -30,11 +30,21 @@
             app:navigationContentDescription="@string/back_home"
             app:titleCentered="true" />
     </FrameLayout>
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabTentang"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/eco_surface"
+        app:tabMode="fixed"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="@color/eco_primary"
+        app:tabSelectedTextColor="@color/eco_primary"
+        app:tabTextColor="@color/eco_muted" />
     <ScrollView
+        android:id="@+id/kontenInformasi"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="-24dp"
         android:background="@drawable/bg_eco_detail"
         android:fillViewport="true">
         <LinearLayout
@@ -132,4 +142,25 @@
                 android:layout_marginTop="28dp" />
         </LinearLayout>
     </ScrollView>
+    <LinearLayout
+        android:id="@+id/kontenPanduan"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <TextView
+            style="@style/EcoBody"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="16dp"
+            android:text="@string/about_guide_intro" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerPanduan"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="16dp"
+            android:clipToPadding="false" />
+    </LinearLayout>
 </LinearLayout>

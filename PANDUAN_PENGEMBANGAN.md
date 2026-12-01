@@ -22,7 +22,8 @@ Sumber Kotlin berada di `app/src/main/java/com/ecolapor/app/`.
 
 ## File yang ditambahkan
 
-- `laporan/PenyimpananLaporan.kt`: SQLiteOpenHelper bawaan Android, tabel laporan, simpan/baca, dan lokasi foto.
+- `laporan/PenyimpananLaporan.kt`: akses laporan melalui DAO Room dan lokasi foto.
+- `laporan/LaporanDao.kt` dan `laporan/EcoLaporDatabase.kt`: query Room, database versi 2, dan migrasi dari SQLite versi 1.
 - `laporan/BuatLaporanActivity.kt`: form, validasi, pemilih foto Android, dan penyimpanan.
 - `laporan/DetailLaporanActivity.kt`: membaca laporan berdasarkan ID dari Intent.
 - `profil/ProfilWargaFragment.kt`: profil, edit nama tampilan, statistik, informasi penyimpanan, dan logout.
@@ -47,12 +48,13 @@ Sumber Kotlin berada di `app/src/main/java/com/ecolapor/app/`.
 - `LoginFlowTest.kt`, `NavigationListTest.kt`: menyesuaikan alur baru dan menguji filter, profil, logout, serta pemulihan layar.
 
 Pengecekan username/password dan kode splash tetap memakai cara sebelumnya.
-Tidak ditambahkan LoginValidator, SessionManager, Compose, Room, atau layanan eksternal.
-Dependency aplikasi tetap sama.
+Tidak ditambahkan LoginValidator, SessionManager, Compose, atau layanan eksternal.
+Room dan KSP ditambahkan untuk tugas database. Model `LaporanLingkungan` menjadi Entity
+dengan 9 atribut; rincian tabel dan langkah demonstrasi tersedia di README.
 
 ## Cara data disimpan
 
-Database `ecolapor.db` mempunyai tabel `laporan`:
+Database Room `ecolapor.db` mempunyai tabel `laporan`:
 id, pemilik, judul, kategori, lokasi, deskripsi, foto, dibuat_pada, status.
 
 ID memakai UUID. Tanggal dibuat ketika laporan dikirim. Status awal `Diterima`.

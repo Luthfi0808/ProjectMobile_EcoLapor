@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_sending">Mengirim ke server…</string>
+    <string name="remote_report_sent">Laporan terkirim ke server</string>
+    <string name="remote_report_pending">Laporan tersimpan di perangkat, belum terkirim ke server</string>
+    <string name="remote_explore_loading">Menyinkronkan dan memuat laporan…</string>
+    <string name="remote_offline">Mode offline: server tidak dapat dihubungi. Menampilkan laporan yang tersimpan di perangkat.</string>
+    <string name="remote_detail_error">Laporan belum tersedia di perangkat dan gagal dimuat dari server. Coba lagi saat terhubung.</string>
+    <string name="remote_profile_pending">Nama tersimpan di perangkat, belum diperbarui di server</string>
+</resources>

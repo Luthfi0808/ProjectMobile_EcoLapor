@@ -2,7 +2,12 @@ package com.ecolapor.app.profil
 
 import android.content.Context
 import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,6 +23,7 @@ import com.ecolapor.app.akun.MasukWargaActivity
 import com.ecolapor.app.databinding.FragmentProfilWargaBinding
 import com.ecolapor.app.laporan.PenyimpananLaporan
 import com.ecolapor.app.tentang.TentangEcoLaporActivity
+import com.ecolapor.app.remote.EcoLaporRemoteRepository
 
 class ProfilWargaFragment : Fragment() {
     private var _binding: FragmentProfilWargaBinding? = null
@@ -56,6 +62,15 @@ class ProfilWargaFragment : Fragment() {
                         tampilkan()
                         Toast.makeText(requireContext(), R.string.profile_saved, Toast.LENGTH_SHORT).show()
                         dialog.dismiss()
+                        val appContext = requireContext().applicationContext
+                        val username = appContext.getSharedPreferences("ecolapor_session", Context.MODE_PRIVATE)
+                            .getString("username", "ecolapor") ?: "ecolapor"
+                        viewLifecycleOwner.lifecycleScope.launch {
+                            EcoLaporRemoteRepository().ubahNamaTampilan(username, nama).onFailure {
+                                Log.w("EcoLaporAPI", "Nama tampilan belum diperbarui di server", it)
+                                Toast.makeText(appContext, R.string.remote_profile_pending, Toast.LENGTH_LONG).show()
+                            }
+                        }
                     }
                 }
             }
@@ -84,8 +99,11 @@ class ProfilWargaFragment : Fragment() {
         binding.tvNama.text = requireContext().getSharedPreferences("ecolapor_profil", Context.MODE_PRIVATE)
             .getString("nama_tampilan", username)
         binding.tvUsername.text = getString(R.string.profile_username, username)
-        PenyimpananLaporan(requireContext()).use { db ->
-            val laporan = db.milik(username)
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val laporan = withContext(Dispatchers.IO) {
+                PenyimpananLaporan(appContext).use { it.milik(username) }
+            }
             binding.tvJumlah.text = getString(R.string.count_reports, laporan.size)
             binding.tvSelesai.text = getString(R.string.count_completed, laporan.count { it.status == "Selesai" })
         }
